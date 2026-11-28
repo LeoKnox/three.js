@@ -2,12 +2,13 @@ extends CharacterBody3D
 
 
 const SPEED = 5.0
-const JUMP_VELOCITY = 4.5
+const JUMP_VELOCITY = 14.5
 
+var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _physics_process(delta: float) -> void:
 	if (Input.is_key_pressed(KEY_A)):
-		position.y=transform.basis.y*SPEED*delta
+		position=transform.basis.y.normalized()*SPEED*delta
 	if (Input.is_key_pressed(KEY_D)):
 		rotate_y(deg_to_rad(-5))
 	if (Input.is_key_pressed(KEY_W)):
