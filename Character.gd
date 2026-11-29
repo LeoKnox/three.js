@@ -24,6 +24,8 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	if Input.is_action_just_pressed("cam_left"):
 		$Camera_Controller.rotate_y(deg_to_rad(30))
+	if Input.is_action_just_pressed("cam_right"):
+		$Camera_Controller.rotate_y(deg_to_rad(-30))
 
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
