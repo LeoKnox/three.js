@@ -8,7 +8,7 @@ var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _physics_process(delta: float) -> void:
 	if (Input.is_key_pressed(KEY_A)):
-		position=transform.basis.y.normalized()*SPEED*delta
+		position=(transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if (Input.is_key_pressed(KEY_D)):
 		rotate_y(deg_to_rad(-5))
 	if (Input.is_key_pressed(KEY_W)):
