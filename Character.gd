@@ -4,6 +4,8 @@ extends CharacterBody3D
 const SPEED = 5.0
 const JUMP_VELOCITY = 14.5
 
+var xform: Transform3D
+
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _physics_process(delta: float) -> void:
@@ -39,6 +41,9 @@ func _physics_process(delta: float) -> void:
 	if input_dir != Vector2(0,0):
 		$MeshInstance3D.rotation_degrees.y = $Camera_Controller.rotation_degrees.y - rad_to_deg(input_dir.angle()) - 90
 	
+	if is_on_floor():
+		align_with_floor($RayCast3D.get_collision_normal())
+	
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
@@ -50,3 +55,8 @@ func _physics_process(delta: float) -> void:
 	
 	# Make camera controller match position of character
 	$Camera_Controller.position = lerp($Camera_Controller.position,position,.15)
+
+
+func align_with_floor(floor_normal):
+	xform = global_transform
+	xform.basis.y = floor_normal
