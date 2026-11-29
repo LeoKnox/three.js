@@ -43,6 +43,7 @@ func _physics_process(delta: float) -> void:
 	
 	if is_on_floor():
 		align_with_floor($RayCast3D.get_collision_normal())
+		global_transform = xform
 	
 	if direction:
 		velocity.x = direction.x * SPEED
