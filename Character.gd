@@ -61,3 +61,5 @@ func _physics_process(delta: float) -> void:
 func align_with_floor(floor_normal):
 	xform = global_transform
 	xform.basis.y = floor_normal
+	xform.basis.x = -xform.basis.z.cross(floor_normal)
+	xform.basis = xform.basis.orthonormalized()
