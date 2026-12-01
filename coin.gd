@@ -16,4 +16,4 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node3D) -> void:
-	queue_free()
+	$AnimationPlayer.play("bounce")
