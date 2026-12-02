@@ -16,6 +16,7 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body):
+	Global.coins += 1
 	set_collision_layer_value(3, false)
 	set_collision_mask_value(1,false)
 	$AnimationPlayer.play("bounce")
