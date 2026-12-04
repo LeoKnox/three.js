@@ -1,6 +1,7 @@
 extends Area3D
 
 const ROT_SPEED = 2 # speed coin rotates every frame
+@export var x : int
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
