@@ -39,7 +39,7 @@ func _physics_process(delta: float) -> void:
 	var direction = ($Camera_Controller.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	
 	if input_dir != Vector2(0,0):
-		$Armature.rotation_degrees.y = $Camera_Controller.rotation_degrees.y - rad_to_deg(input_dir.angle()) - 90
+		$Armature.rotation_degrees.y = $Camera_Controller.rotation_degrees.y - rad_to_deg(input_dir.angle()) - 180
 	
 	if is_on_floor():
 		align_with_floor($RayCast3D.get_collision_normal())
