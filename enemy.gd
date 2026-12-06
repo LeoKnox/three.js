@@ -30,3 +30,7 @@ func turn_around():
 	direction.z = dir.z * -1
 	direction.x = dir.x * -1
 	turning = false
+
+
+func _on_sides_checker_body_entered(body: Node3D):
+	get_tree().change_scene_to_file("res://level_1.tscn")
