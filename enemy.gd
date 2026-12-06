@@ -1,14 +1,14 @@
 extends CharacterBody3D
 
 
-const SPEED = 3.0
+var speed = 2.0
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 @export var direction := Vector3(0,0,1)
 var turning := false
 
 func _physics_process(delta):
-	velocity.x = SPEED * direction.x
-	velocity.z = SPEED * direction.z
+	velocity.x = speed * direction.x
+	velocity.z = speed * direction.z
 	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -41,3 +41,5 @@ func _on_top_checker_body_entered(body: Node3D) -> void:
 	body.bounce()
 	$SidesChecker.set_collision_mask_value(1, false)
 	$TopChecker.set_collision_mask_value(1, false)
+	direction = Vector3.ZERO
+	speed = 0.0
