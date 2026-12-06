@@ -13,3 +13,6 @@ func _physics_process(delta):
 		velocity += get_gravity() * delta
 
 	move_and_slide()
+	
+	if is_on_wall():
+		direction.z = direction.z * -1
