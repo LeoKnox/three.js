@@ -43,3 +43,5 @@ func _on_top_checker_body_entered(body: Node3D) -> void:
 	$TopChecker.set_collision_mask_value(1, false)
 	direction = Vector3.ZERO
 	speed = 0.0
+	await get_tree().create_timer(1.5).timeout
+	queue_free()
