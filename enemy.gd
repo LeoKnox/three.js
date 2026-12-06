@@ -4,6 +4,7 @@ extends CharacterBody3D
 const SPEED = 3.0
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 @export var direction := Vector3(0,0,1)
+var turning := false
 
 func _physics_process(delta):
 	velocity.x = SPEED * direction.x
@@ -14,5 +15,15 @@ func _physics_process(delta):
 
 	move_and_slide()
 	
-	if is_on_wall():
-		direction.z = direction.z * -1
+	if is_on_wall() and not turning:
+		turn_around()
+		
+func turn_around():
+	turning = true
+	var dir = direction
+	direction = Vector3.ZERO
+	await get_tree().create_timer(0.6).timeout
+	
+	direction.z = dir.z * -1
+	direction.x = dir.x * -1
+	turning = false
