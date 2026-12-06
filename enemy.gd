@@ -22,6 +22,9 @@ func turn_around():
 	turning = true
 	var dir = direction
 	direction = Vector3.ZERO
+	
+	var turn_tween = create_tween()
+	turn_tween.tween_property(self, "rotation_degrees", Vector3(0,180,0), .6).as_relative()
 	await get_tree().create_timer(0.6).timeout
 	
 	direction.z = dir.z * -1
