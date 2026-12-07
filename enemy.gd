@@ -4,6 +4,7 @@ extends CharacterBody3D
 var speed = 2.0
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 @export var direction := Vector3(0,0,1)
+@export var turns_at_edges := true
 var turning := false
 
 func _physics_process(delta):
