@@ -19,7 +19,7 @@ func _physics_process(delta):
 	if is_on_wall() and not turning:
 		turn_around()
 		
-	if not $RayCast3D.is_colliding() and is_on_floor() and not turning:
+	if not $RayCast3D.is_colliding() and is_on_floor() and not turning and not turns_at_edges:
 		turn_around()
 		
 func turn_around():
