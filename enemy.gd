@@ -18,6 +18,9 @@ func _physics_process(delta):
 	if is_on_wall() and not turning:
 		turn_around()
 		
+	if not $RayCast3D.is_colliding() and is_on_floor():
+		turn_around()
+		
 func turn_around():
 	turning = true
 	var dir = direction
