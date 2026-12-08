@@ -1,11 +1,14 @@
 extends AnimatableBody3D
 
+@export var a : Vector3()
+@export var b : Vector3()
+@export var time : float = 2.0
+@export var pause : float = 0.7
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	move()
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func move():
+	var move_tween = create_tween()
+	move_tween.tween_property(self, "position", )
