@@ -12,3 +12,4 @@ func _ready() -> void:
 func move():
 	var move_tween = create_tween()
 	move_tween.tween_property(self, "position", b, time)
+	move_tween.tween_property(self, "position", a, time)
