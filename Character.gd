@@ -12,6 +12,7 @@ func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	# play robot animations
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		$Soundjump.play()
 		$AnimationPlayer.play("jump")
 	elif is_on_floor() and input_dir != Vector2.ZERO:
 		$AnimationPlayer.play("run")
