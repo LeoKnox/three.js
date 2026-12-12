@@ -37,7 +37,7 @@ func turn_around():
 
 
 func _on_sides_checker_body_entered(body: Node3D) -> void:
-	SoundManager.getNode("SoundEnemy").play()
+	SoundManager.play_enemy_sound()
 	get_tree().change_scene_to_file("res://menu_gameover.tscn")
 
 
