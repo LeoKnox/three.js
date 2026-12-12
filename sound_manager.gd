@@ -17,3 +17,12 @@ func play_button_sound():
 
 func play_menu_music():
 	$MusicMenu.play()
+
+func stop_menu_music():
+	$MusicMenu.stop()
+
+func play_level_music():
+	$MusicLevel.play()
+
+func stop_level_music():
+	$MusicLevel.stop()	
