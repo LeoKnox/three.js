@@ -1,6 +1,7 @@
 extends Control
 
-
+func _ready():
+	SoundManager.play_menu_music()
 
 func _on_button_pressed() -> void:
 	SoundManager.play_button_sound()
