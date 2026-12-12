@@ -1,6 +1,7 @@
 extends Control
 
 func _ready():
+	SoundManager.stop_level_music()
 	SoundManager.play_menu_music()
 
 
