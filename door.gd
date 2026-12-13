@@ -1,8 +1,6 @@
-extends RigidBody3D
-
-
+extends Area3D
 
 
 func _on_body_entered(body: Node3D) -> void:
-	print("connected")
-
+	get_tree().change_scene_to_file("res://menu_title.tscn")
+	print ("enter")
