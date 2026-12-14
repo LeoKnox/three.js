@@ -3,7 +3,7 @@ extends Node3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var get_character = get_node("character")
+	var get_character = get_node("Character")
 	get_tree().get_root().add_child(get_character)
 
 
