@@ -28,7 +28,7 @@ func _physics_process(delta: float) -> void:
 	if (Input.is_key_pressed(KEY_W)):
 		position.z += -.1
 	if (Input.is_key_pressed(KEY_S)):
-		position.z += .1
+		position.y += .1
 	if (Input.is_key_pressed(KEY_Q)):
 		position.x += -.1
 	if (Input.is_key_pressed(KEY_E)):
