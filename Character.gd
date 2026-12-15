@@ -23,6 +23,7 @@ func _physics_process(delta: float) -> void:
 		rotate_y(deg_to_rad(5))
 	if (Input.is_key_pressed(KEY_D)):
 		rotate_y(deg_to_rad(-5))
+		$Camera_Controller.rotate_y(deg_to_rad(-5))
 	if (Input.is_key_pressed(KEY_W)):
 		position.z += -.1
 	if (Input.is_key_pressed(KEY_S)):
