@@ -20,7 +20,8 @@ func _physics_process(delta: float) -> void:
 		$AnimationPlayer.play("idle")
 		
 	if (Input.is_key_pressed(KEY_A)):
-		rotate_y(deg_to_rad(5))
+		#rotate_y(deg_to_rad(5))
+		rotation.y = rotation.y+deg_to_rad(5)
 		$Camera_Controller.rotate_y(deg_to_rad(5))
 	if (Input.is_key_pressed(KEY_D)):
 		rotate_y(deg_to_rad(-5))
