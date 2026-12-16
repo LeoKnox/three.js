@@ -19,14 +19,14 @@ func _physics_process(delta: float) -> void:
 	elif is_on_floor() and input_dir == Vector2.ZERO:
 		$AnimationPlayer.play("idle")
 		
-	if (Input.is_key_pressed(KEY_A)):
-		#rotate_y(deg_to_rad(5))
-		
-		rotation.y = rotation.y+deg_to_rad(5)
-		$Camera_Controller.rotate_y(deg_to_rad(5))
-	if (Input.is_key_pressed(KEY_D)):
-		rotate_y(deg_to_rad(-5))
-		$Camera_Controller.rotate_y(deg_to_rad(-5))
+	#if (Input.is_key_pressed(KEY_A)):
+		##rotate_y(deg_to_rad(5))
+		#
+		#rotation.y = rotation.y+deg_to_rad(5)
+		#$Camera_Controller.rotate_y(deg_to_rad(5))
+	#if (Input.is_key_pressed(KEY_D)):
+		#rotate_y(deg_to_rad(-5))
+		#$Camera_Controller.rotate_y(deg_to_rad(-5))
 	
 	if (Input.is_key_pressed(KEY_Q)):
 		position.x += -.1
