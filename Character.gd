@@ -27,12 +27,7 @@ func _physics_process(delta: float) -> void:
 	if (Input.is_key_pressed(KEY_D)):
 		rotate_y(deg_to_rad(-5))
 		$Camera_Controller.rotate_y(deg_to_rad(-5))
-	if (Input.is_key_pressed(KEY_W)):
-		#position.z += -.1
-		$AnimationPlayer.play("run")
-	if (Input.is_key_pressed(KEY_S)):
-		#position.z += .1
-		$AnimationPlayer.play("run")
+	
 	if (Input.is_key_pressed(KEY_Q)):
 		position.x += -.1
 	if (Input.is_key_pressed(KEY_E)):
@@ -52,7 +47,12 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction = ($Camera_Controller.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	
+	if (Input.is_key_pressed(KEY_W)):
+		direction.z += -.1
+		$AnimationPlayer.play("run")
+	if (Input.is_key_pressed(KEY_S)):
+		#position.z += .1
+		$AnimationPlayer.play("run")
 	if input_dir != Vector2(0,0):
 		$Armature.rotation_degrees.y = $Camera_Controller.rotation_degrees.y - rad_to_deg(input_dir.angle()) - 90
 	
