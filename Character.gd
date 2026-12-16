@@ -48,7 +48,7 @@ func _physics_process(delta: float) -> void:
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction = ($Camera_Controller.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if (Input.is_key_pressed(KEY_W)):
-		direction.z += -.1
+		direction = direction.normalized()
 		$AnimationPlayer.play("run")
 	if (Input.is_key_pressed(KEY_S)):
 		#position.z += .1
