@@ -31,9 +31,9 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("cam_right"):
 		$Camera_Controller.rotate_y(deg_to_rad(30))
 	if Input.is_action_pressed("turn_left"):
-		$Camera_Controller.rotate_y(deg_to_rad(-5))
-	if Input.is_action_pressed("turn_right"):
 		$Camera_Controller.rotate_y(deg_to_rad(5))
+	if Input.is_action_pressed("turn_right"):
+		$Camera_Controller.rotate_y(deg_to_rad(-5))
 	if Input.is_action_pressed("move_forward"):
 		velocity.x = position.x * SPEED/10
 		velocity.z = position.z * SPEED/10
@@ -45,9 +45,9 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction = ($Camera_Controller.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	if (Input.is_key_pressed(KEY_W)):
-		direction = direction.normalized()
-		$AnimationPlayer.play("run")
+	#if (Input.is_key_pressed(KEY_W)):
+		#direction = direction.normalized()
+		#$AnimationPlayer.play("run")
 	if (Input.is_key_pressed(KEY_S)):
 		$AnimationPlayer.play("run")
 	if input_dir != Vector2(0,0):
