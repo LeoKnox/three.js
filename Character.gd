@@ -35,8 +35,8 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("turn_right"):
 		$Camera_Controller.rotate_y(deg_to_rad(-5))
 	if Input.is_action_pressed("move_forward"):
-		velocity.x = input_dir.x
-		velocity.z = input_dir.y
+		velocity.x = velocity.x-1
+		velocity.z = velocity.y-1
 	print("VV")
 	print(input_dir.x)
 	# Handle jump.
