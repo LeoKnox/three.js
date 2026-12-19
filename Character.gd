@@ -36,9 +36,10 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("turn_right"):
 		rotate_object_local(Vector3.UP, deg_to_rad(-5))
 		$Camera_Controller.rotate_y(deg_to_rad(-5))
-	
-		print("VV")
-	print(input_dir.x)
+	if Input.is_action_pressed("move_forward"):
+		position.x += .1
+	if Input.is_action_pressed("move_backward"):
+		position.x += -.1
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
@@ -60,9 +61,7 @@ func _physics_process(delta: float) -> void:
 	elif not is_on_floor():
 		align_with_floor(Vector3.UP)
 		global_transform = global_transform.interpolate_with(xform, 0.3)
-	if Input.is_action_pressed("move_forward"):
-		
-		move_and_slide()
+	
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
