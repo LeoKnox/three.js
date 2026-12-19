@@ -61,7 +61,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("move_forward"):
 		input_dir.x = direction.x * SPEED
 		input_dir.y = direction.z * SPEED
-		\
+		direction.x +=1
 		move_and_slide()
 	if direction:
 		velocity.x = direction.x * SPEED
