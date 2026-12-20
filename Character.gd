@@ -40,8 +40,10 @@ func _physics_process(delta: float) -> void:
 		rotate_object_local(Vector3.UP, deg_to_rad(-5))
 		$Camera_Controller.rotate_y(deg_to_rad(-5))
 	if Input.is_action_pressed("move_forward"):
-		transform.basis = Basis()
-		position.x += -.1
+		velocity.x = direction.x * SPEED
+		velocity.z = direction.z * SPEED
+		#transform.basis = Basis()
+		#position.x += -.1
 	#...
 		if direction != Vector3.ZERO:
 			direction = direction.normalized()
