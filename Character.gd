@@ -1,93 +1,33 @@
-extends CharacterBody3D
+extends Area3D
+
+const ROT_SPEED = 2 # speed coin rotates every frame
+@export var hud : CanvasLayer
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
 
 
-const SPEED = 5.0
-const JUMP_VELOCITY = 14.5
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	rotate_y(deg_to_rad(ROT_SPEED))
+	#read keyboard input
+	#if (Input.is_key_pressed(KEY_F)):
+		#print("f-ed")
+		#translate(Vector3(1.0,1.0,1.0))
 
-var xform: Transform3D
 
-var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
-
-func _physics_process(delta: float) -> void:
-	var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	# play robot animations
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		$Soundjump.play()
-		$AnimationPlayer.play("jump")
-	elif is_on_floor() and input_dir != Vector2.ZERO:
-		$AnimationPlayer.play("run")
-	elif is_on_floor() and input_dir == Vector2.ZERO:
-		$AnimationPlayer.play("idle")
+func _on_body_entered(body):
+	Global.coins += 1
+	SoundManager.play_coin_sound()
+	hud.get_node("CoinsLabel").text = str(Global.coins)
+	if Global.coins >= Global.NUM_COINS_TO_WIN:
+		get_tree().change_scene_to_file("res://menu_win.tscn")
+	set_collision_layer_value(3, false)
+	set_collision_mask_value(1,false)
+	$AnimationPlayer.play("bounce")
 	
-	if (Input.is_key_pressed(KEY_Q)):
-		position.x += -.1
-	if (Input.is_key_pressed(KEY_E)):
-		position.x += .1
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-	if Input.is_action_just_pressed("cam_left"):
-		$Camera_Controller.rotate_y(deg_to_rad(-30))
-	if Input.is_action_just_pressed("cam_right"):
-		$Camera_Controller.rotate_y(deg_to_rad(30))
-	if Input.is_action_pressed("turn_left"):
-		transform.basis = Basis()
-		rotate_object_local(Vector3.UP, deg_to_rad(5))
-		$Camera_Controller.rotate_y(deg_to_rad(5))
-	if Input.is_action_pressed("turn_right"):
-		transform.basis = Basis()
-		rotate_object_local(Vector3.UP, deg_to_rad(-5))
-		$Camera_Controller.rotate_y(deg_to_rad(-5))
-	if Input.is_action_pressed("move_forward"):
-		position.x += -.1
-		transform.basis = Basis()
-	if Input.is_action_pressed("move_back"):
-		position.x += .1
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction = ($Camera_Controller.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	#if (Input.is_key_pressed(KEY_W)):
-		#direction = direction.normalized()
-		#$AnimationPlayer.play("run")
-	if (Input.is_key_pressed(KEY_S)):
-		$AnimationPlayer.play("run")
-	if input_dir != Vector2(0,0):
-		$Armature.rotation_degrees.y = $Camera_Controller.rotation_degrees.y - rad_to_deg(input_dir.angle()) - 90
-	
-	if is_on_floor():
-		align_with_floor($RayCast3D.get_collision_normal())
-		global_transform = global_transform.interpolate_with(xform, 0.3)
-	elif not is_on_floor():
-		align_with_floor(Vector3.UP)
-		global_transform = global_transform.interpolate_with(xform, 0.3)
-	
-	if direction:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
-
-	move_and_slide()
-	
-	# Make camera controller match position of character
-	$Camera_Controller.position = lerp($Camera_Controller.position,position,.15)
 
 
-func align_with_floor(floor_normal):
-	xform = global_transform
-	xform.basis.y = floor_normal
-	xform.basis.x = -xform.basis.z.cross(floor_normal)
-	xform.basis = xform.basis.orthonormalized()
-
-
-func _on_fall_zone_body_entered(body: Node3D) -> void:
-	SoundManager.play_fall_sound()
-	get_tree().change_scene_to_file("res://menu_gameover.tscn")
-
-func bounce():
-	velocity.y = JUMP_VELOCITY * .6
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	queue_free()
