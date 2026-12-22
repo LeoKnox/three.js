@@ -47,7 +47,7 @@ func _physics_process(delta: float) -> void:
 		if direction != Vector3.ZERO:
 			direction = direction.normalized()
 		# Setting the basis property will affect the rotation of the node.
-			$Pivot.basis = Basis.looking_at(direction)
+			
 	if Input.is_action_pressed("move_back"):
 		position.x += .1
 	# Handle jump.
