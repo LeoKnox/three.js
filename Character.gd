@@ -9,7 +9,7 @@ var xform: Transform3D
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _physics_process(delta: float) -> void:
-	var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var input_dir := Input.get_vector("ui_left", "ui_right", "move_forward", "ui_down")
 	# play robot animations
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		$Soundjump.play()
@@ -40,7 +40,7 @@ func _physics_process(delta: float) -> void:
 		rotate_object_local(Vector3.UP, deg_to_rad(-5))
 		$Camera_Controller.rotate_y(deg_to_rad(-5))
 	if Input.is_action_pressed("move_forward"):
-		input_dir = Input.get_action_strength('move_forward')
+		movement_direction
 		#transform.basis = Basis()
 		#position.x += -.1
 	#...
