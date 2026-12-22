@@ -23,7 +23,7 @@ func _physics_process(delta: float) -> void:
 		position.x += -.1
 	if (Input.is_key_pressed(KEY_E)):
 		position.x += .1
-	var direction = (transform.basis*Vector3(input_dir.x, 0,input_dir.y)).normalized()
+	var direction = (transform.basis*Vector3(input_dir.x, 0,0)).normalized()
 		# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
