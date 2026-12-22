@@ -42,7 +42,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("move_forward"):
 
 		#transform.basis = Basis()
-		#position.x += -.1
+		position.x += -.1
 	#...
 		if direction != Vector3.ZERO:
 			direction = direction.normalized()
